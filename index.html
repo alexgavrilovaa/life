@@ -120,6 +120,9 @@ input.line-in,textarea.line-in{border:0;border-bottom:1px solid var(--line);bord
 .sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .sets input{width:72px;min-height:48px;padding:6px 8px;text-align:center;font-size:18px}
 .hint{font-size:14px;color:var(--cy)}
+.setrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.setrow .sl{width:64px;color:var(--soft);font-size:15px}
+.setrow input{width:80px;min-height:46px;text-align:center;font-size:18px;padding:6px}
 details summary{cursor:pointer;color:var(--soft);font-size:14px;padding:8px 0;list-style:none}
 details summary::-webkit-details-marker{display:none}
 ol.steps{padding-left:20px;margin:6px 0;font-size:14.5px;color:var(--soft)}
@@ -395,8 +398,8 @@ function vBody(){
         h+=`<article class="now" style="margin:12px 0"><img src="${img(e.id,flip[e.id]?1:0)}" alt="${esc(EX[e.id][0])}" data-act="flip" data-id="${e.id}"><div class="in">
         <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h2 style="margin:0">${esc(EX[e.id][0])}</h2><span class="tag">${e.sets} × ${e.reps}${EX[e.id][3]==='s'?' s':''}</span></div>
         ${sg&&sg.msg?`<p class="hint" style="margin:4px 0 0">${esc(sg.msg)}</p>`:''}
-        <div class="sets">${hasKg(e.id)?`<input type="number" inputmode="decimal" step="0.5" data-f="akg" value="${esc(e.kg)}" placeholder="kg" aria-label="Weight in kg"><span class="tag" style="margin-right:6px">kg</span>`:''}
-        ${e.r.map((r,i)=>`<input type="number" inputmode="numeric" data-f="arep" data-i="${i}" value="${esc(r)}" placeholder="${e.reps}" aria-label="Set ${i+1}">`).join('')}<span class="tag">${unit(e.id)}</span></div>
+        ${hasKg(e.id)?`<div class="setrow" style="margin-top:12px"><span class="sl">Weight</span><input type="number" inputmode="decimal" step="0.5" data-f="akg" value="${esc(e.kg)}" placeholder="0" aria-label="Weight in kg"><span class="tag">kg</span></div>`:''}
+        ${e.r.map((r,i)=>{const on=(e.sd||[])[i];return `<div class="setrow"><span class="sl">Set ${i+1}</span><input type="number" inputmode="numeric" data-f="arep" data-i="${i}" value="${esc(r)}" placeholder="${e.reps}" aria-label="Set ${i+1}"><span class="tag grow">${unit(e.id)==='s'?'seconds':'reps'}</span><button class="check${on?' on':''}" style="--c:var(--cy);width:36px;height:36px" data-act="wset" data-i="${i}" aria-label="Set ${i+1} done">${on?TICK:''}</button></div>`}).join('')}
         ${howTo(e.id)}
         <button class="btn c big" style="margin-top:10px" data-act="wdone">${e.done?'Save':'Done'} ${TK(20,'currentColor')}</button>
         <div style="display:flex;justify-content:space-between"><button class="link" data-act="wskip">Skip</button><button class="link" data-act="wquit" style="color:var(--soft)">${wquitArm?'Tap again to stop':'Stop workout'}</button></div></div></article>`;}
@@ -498,6 +501,7 @@ const A={
  wdone(){const a=S.body.active,e=a.ex[a.i];e.r=e.r.map(r=>r===''?String(e.reps):r);e.done=true;a.re=0;
    const nx=a.ex.findIndex((x,i)=>!x.done&&i>a.i),first=a.ex.findIndex(x=>!x.done);a.i=nx>=0?nx:first>=0?first:a.i;window.scrollTo({top:0,behavior:'smooth'})},
  wskip(){const a=S.body.active,e=a.ex[a.i];e.r=e.r.map(()=>'');e.done=true;const nx=a.ex.findIndex((x,i)=>!x.done&&i>a.i),first=a.ex.findIndex(x=>!x.done);a.i=nx>=0?nx:first>=0?first:a.i},
+ wset(t){const a=S.body.active,e=a.ex[a.i],i=+t.dataset.i;e.sd=e.sd||[];e.sd[i]=!e.sd[i];if(e.sd[i]&&e.r[i]==='')e.r[i]=String(e.reps)},
  wgo(t){S.body.active.i=+t.dataset.i;S.body.active.re=1},
  wquit(){if(wquitArm){S.body.active=null;wquitArm=false}else{wquitArm=true;setTimeout(()=>{wquitArm=false},4000)}},
  wfinish(){const a=S.body.active,ex={};a.ex.forEach(e=>{if(e.r.some(r=>r!==''))ex[e.id]={kg:hasKg(e.id)?e.kg:'',reps:e.r.map(String)}});
