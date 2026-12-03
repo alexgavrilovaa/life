@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#151214">
+<meta name="theme-color" content="#0d0b14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Life">
@@ -15,17 +15,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* VOICE  everyday and personal: calm, airy, a private notebook
-   IDEA   a beautifully printed planner: big dateline, ruled lists, a promise grid like woven thread
-   PICTURE the week strip on Today and the month grids on Promises, filled cells joining into ribbons
-   COLOUR warm white paper, ink, a mauve-taupe field, one deep plum accent; night is the same at dusk
-   TYPE   Instrument Serif for dates, titles and numbers + Instrument Sans for everything you read
-   LAYOUT phone: header, one column, bottom tabs. laptop: left rail, content up to 980px */
-:root{color-scheme:dark;
---bg:light-dark(#fbf9f8,#151214);--paper:light-dark(#ffffff,#1d191b);--field:light-dark(#efe6e2,#2a2326);
---ink:light-dark(#1d1719,#f1ebe8);--soft:light-dark(#6f6367,#b3a7ab);--line:light-dark(#e6dcd8,#3a3135);
---plum:light-dark(#6e2c56,#e0a9c9);--plum2:light-dark(#b98aa6,#8f5a7a);--blush:light-dark(#f4e3ea,#3a2531);--on:light-dark(#fff,#1d1719)}
-
+/* VOICE  everyday and personal: calm, airy, a private notebook at night
+   IDEA   a beautifully printed planner: big dateline, a daily line to carry, one calendar holding everything
+   PICTURE the week strip on Today and the month calendar, promises as coloured threads under each day
+   COLOUR near-black violet ground, lavender as the lead, cyan for the body and what's planned
+   TYPE   Instrument Serif for dates, titles, numbers and the quote + Instrument Sans for reading
+   LAYOUT phone: one column, bottom tabs. laptop: left rail, content up to 1020px */
+:root{color-scheme:dark;--bg:#0d0b14;--paper:#15121e;--field:#1c1728;--ink:#efebf7;--soft:#9c95b0;--line:#2a2438;
+--pur:#b9a4ff;--pur2:#6e5cb8;--cy:#6fe7f2;--cy2:#2f8f99;--on:#0d0b14}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -40,92 +37,116 @@ button{cursor:pointer}
 @media(min-width:900px){.app{grid-template-columns:220px minmax(0,1fr)}}
 nav.rail{display:none}
 @media(min-width:900px){nav.rail{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;padding:32px 16px;border-right:1px solid var(--line);background:var(--paper)}}
-.brand{font:32px/1 "Instrument Serif",serif;padding:0 12px 22px}
+.brand{font:32px/1 "Instrument Serif",serif;padding:0 12px 22px;color:var(--pur)}
 .rail a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--soft);text-decoration:none}
 .rail a.on{background:var(--field);color:var(--ink)}
 .rail a:hover{color:var(--ink)}
 .rail .sep{height:1px;background:var(--line);margin:12px}
 main{padding:calc(20px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 120px max(5vw,16px,env(safe-area-inset-left,0px));max-width:1020px;width:100%}
 @media(min-width:900px){main{padding:40px 56px 80px}}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 @media(min-width:900px){nav.tabs{display:none}}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11.5px;color:var(--soft);text-decoration:none;min-height:48px;justify-content:center}
-.tabs a.on{color:var(--plum)}
+.tabs a.on{color:var(--pur)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .sub{color:var(--soft);font-size:15px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
 .grid2{display:grid;gap:16px}
 @media(min-width:720px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.field{background:var(--field);border-radius:20px;padding:22px}
+.field{background:linear-gradient(160deg,#211a35,#141120 70%);border:1px solid var(--line);border-radius:20px;padding:22px}
 .dateline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end}
-.bignum{font:clamp(76px,16vw,120px)/.82 "Instrument Serif",serif;letter-spacing:-.03em}
+.bignum{font:clamp(76px,16vw,120px)/.82 "Instrument Serif",serif;letter-spacing:-.03em;color:var(--pur)}
+.quote{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.quote q{font:italic 22px/1.3 "Instrument Serif",serif;quotes:"“" "”";display:block;text-wrap:pretty}
+.quote span{display:block;margin-top:6px;font-size:14px;color:var(--cy)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:20px}
 .wd{text-align:center;font-size:12.5px;color:var(--soft)}
 .wd b{display:block;font:400 20px/1.2 "Instrument Serif",serif;color:var(--ink)}
-.wd.now b{color:var(--plum)}
-.wd .bar{height:46px;border-radius:8px;background:var(--paper);margin-top:6px;position:relative;overflow:hidden}
-.wd .bar i{position:absolute;left:0;right:0;bottom:0;background:var(--plum);opacity:.85;border-radius:8px 8px 0 0}
+.wd.now b{color:var(--cy)}
+.wd .bar{height:46px;border-radius:8px;background:rgba(255,255,255,.04);margin-top:6px;position:relative;overflow:hidden}
+.wd .bar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,var(--pur2),var(--pur));border-radius:8px 8px 0 0}
 .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
-.check{width:28px;height:28px;border-radius:50%;border:1.6px solid var(--plum2);background:none;display:grid;place-items:center;flex:none;padding:0}
-.check.on{background:var(--plum);border-color:var(--plum);color:var(--on)}
+.check{width:28px;height:28px;border-radius:50%;border:1.6px solid var(--c,var(--pur2));background:none;display:grid;place-items:center;flex:none;padding:0;color:var(--on)}
+.check.on{background:var(--c,var(--pur));border-color:var(--c,var(--pur))}
 .check.rest{border-style:dashed}
 .check svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.4;fill:none}
 .grow{flex:1}
 .tag{font-size:12.5px;color:var(--soft);white-space:nowrap}
-input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%;min-height:44px}
+.streak{font-size:12.5px;color:var(--cy);white-space:nowrap}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%;min-height:44px}
 textarea{min-height:110px;resize:vertical;line-height:1.6}
-input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--plum2);outline-offset:1px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--pur2);outline-offset:1px}
 input.line-in,textarea.line-in{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 2px}
-.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.btn.p{background:var(--plum);border-color:var(--plum);color:var(--on)}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--field);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--pur);border-color:var(--pur);color:var(--on);font-weight:500}
+.btn.c{background:var(--cy);border-color:var(--cy);color:var(--on);font-weight:500}
+.btn.big{min-height:56px;font-size:18px;width:100%}
 .btn.s{min-height:36px;padding:0 13px;font-size:14px}
-.link{background:none;border:0;color:var(--plum);padding:8px 0;min-height:44px}
+.link{background:none;border:0;color:var(--pur);padding:8px 0;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
 .x{background:none;border:0;color:var(--soft);width:36px;height:36px;border-radius:50%;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14.5px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on{background:var(--pur);color:var(--on);border-color:var(--pur)}
 .prog{height:6px;background:var(--field);border-radius:6px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--plum);border-radius:6px}
-.month{max-width:380px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.month span{aspect-ratio:1;border-radius:6px;background:var(--field);position:relative;font-size:10.5px;color:var(--soft);display:grid;place-items:center}
-.month span.on{background:var(--plum);color:var(--on)}
-.month span.rest{background:none;border:1.5px dashed var(--plum2)}
-.month span.back::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--bg)}
-.month span.out{visibility:hidden}
-.month span.today{outline:1.5px solid var(--ink);outline-offset:1px}
-.ex{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pur),var(--cy));border-radius:6px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dn{text-align:center;font-size:12px;color:var(--soft);padding:4px 0}
+.cell{min-height:64px;border-radius:10px;background:var(--paper);border:1px solid transparent;padding:6px 5px 5px;display:flex;flex-direction:column;gap:4px;text-align:left;color:var(--ink)}
+@media(min-width:720px){.cell{min-height:92px;padding:8px}}
+.cell .n{font:18px/1 "Instrument Serif",serif}
+.cell.out{visibility:hidden}
+.cell.today .n{color:var(--cy)}
+.cell.sel{border-color:var(--pur)}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.dots i.r{background:none;border:1.5px solid var(--c)}
+.gl{height:3px;border-radius:3px;background:var(--cy)}
+.gl.plan{background:none;border-top:2px dashed var(--cy);height:0}
+.ev{font-size:11px;line-height:1.25;color:var(--soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:none}
+@media(min-width:720px){.ev{display:block}}
+.evdot{width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.7}
+@media(min-width:720px){.evdot{display:none}}
+.swatch{width:22px;height:22px;border-radius:50%;background:var(--c);border:0;flex:none;padding:0}
+.ex{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .ex:last-child{border-bottom:0}
-.ex img{width:112px;height:76px;object-fit:cover;border-radius:10px;background:var(--field);cursor:pointer}
-.sets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
-.sets input{width:64px;min-height:40px;padding:6px 8px;text-align:center}
-.hint{font-size:13.5px;color:var(--plum)}
-.note{font-size:13.5px;color:var(--soft)}
-details summary{cursor:pointer;color:var(--soft);font-size:14px;padding:6px 0;list-style:none}
+.ex img{width:72px;height:50px;object-fit:cover;border-radius:8px;background:var(--field)}
+.ex.done{opacity:.55}
+.now{border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.now img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;cursor:pointer;background:var(--field)}
+.now .in{padding:18px}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.sets input{width:72px;min-height:48px;padding:6px 8px;text-align:center;font-size:18px}
+.hint{font-size:14px;color:var(--cy)}
+details summary{cursor:pointer;color:var(--soft);font-size:14px;padding:8px 0;list-style:none}
 details summary::-webkit-details-marker{display:none}
 ol.steps{padding-left:20px;margin:6px 0;font-size:14.5px;color:var(--soft)}
 .entry{padding:16px 0;border-bottom:1px solid var(--line)}
 .entry .serif{font-size:20px}
 .spark{width:100%;height:42px;display:block}
 .empty{padding:26px;border:1px dashed var(--line);border-radius:16px;color:var(--soft);text-align:center}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14.5px;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14.5px;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 .more a{display:flex;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:18px}
-.done-flag{font:italic 18px "Instrument Serif",serif;color:var(--plum)}
-@media(prefers-reduced-motion:no-preference){.wd .bar i{transition:height .5s ease}.check{transition:background .2s}}
+.flag{font:italic 18px "Instrument Serif",serif;color:var(--cy)}
+.meal{padding:0;overflow:hidden}
+.meal .art{height:120px;background:radial-gradient(120% 120% at 30% 10%,#251d3d,#13101c);display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.meal .art svg{width:190px;height:110px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.meal .in{padding:16px 18px}
+@media(prefers-reduced-motion:no-preference){.wd .bar i{transition:height .5s ease}.check{transition:background .2s}.now{animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
 <div class="app">
 <nav class="rail" id="rail"></nav>
-<main id="main"><h1>Life</h1><p class="sub">Opening your notebook…</p></main>
+<main id="main"><h1>Life</h1></main>
 </div>
 <nav class="tabs" id="tabs"></nav>
 <div class="toast" id="toast"></div>
 <script>
 {
-/* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
@@ -134,13 +155,13 @@ const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
-const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const dowIdx=d=>(d.getDay()+6)%7;
 const fmt=k=>{const d=parse(k);return DOW[dowIdx(d)]+' '+d.getDate()+' '+MON[d.getMonth()].slice(0,3)};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1900)};
 const ICON={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-promises:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/>',
+calendar:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="8" cy="14" r=".8"/><circle cx="12" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>',
 journal:'<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6"/>',
 briefs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
 body:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',
@@ -151,8 +172,25 @@ data:'<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',
 more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
 const ic=n=>'<svg class="i" viewBox="0 0 24 24">'+ICON[n]+'</svg>';
 const TICK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const TK=(s,c)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const COLORS=['#b9a4ff','#6fe7f2','#f4a6d7','#9fe3b4','#ffd48a','#8fb3ff','#ff9f8a'];
 
-/* ---------- exercises (images and steps: free-exercise-db, public domain) ---------- */
+const QUOTES=[['We suffer more often in imagination than in reality.','Seneca'],['While we wait for life, life passes.','Seneca'],['It is not that we have a short time to live, but that we waste a lot of it.','Seneca'],
+['Very little is needed to make a happy life.','Marcus Aurelius'],['The happiness of your life depends upon the quality of your thoughts.','Marcus Aurelius'],['Dwell on the beauty of life.','Marcus Aurelius'],
+['Well begun is half done.','Aristotle'],['Nothing will work unless you do.','Maya Angelou'],['You can’t use up creativity. The more you use, the more you have.','Maya Angelou'],
+['How we spend our days is, of course, how we spend our lives.','Annie Dillard'],['The best way out is always through.','Robert Frost'],['I am not afraid of storms, for I am learning how to sail my ship.','Louisa May Alcott'],
+['It does not matter how slowly you go as long as you do not stop.','Confucius'],['Do what you can, with what you have, where you are.','Theodore Roosevelt'],['Be patient toward all that is unsolved in your heart.','Rainer Maria Rilke'],
+['Let everything happen to you: beauty and terror. Just keep going.','Rainer Maria Rilke'],['Act as if what you do makes a difference. It does.','William James'],['Life shrinks or expands in proportion to one’s courage.','Anaïs Nin'],
+['We write to taste life twice.','Anaïs Nin'],['Courage is grace under pressure.','Ernest Hemingway'],['Rest is not idleness.','John Lubbock'],
+['Almost everything will work again if you unplug it for a few minutes, including you.','Anne Lamott'],['To love oneself is the beginning of a lifelong romance.','Oscar Wilde'],
+['Caring for myself is not self-indulgence, it is self-preservation.','Audre Lorde'],['A year from now you may wish you had started today.','Karen Lamb'],
+['What you do every day matters more than what you do once in a while.','Gretchen Rubin'],['Small deeds done are better than great deeds planned.','Peter Marshall'],['Done is better than perfect.','Sheryl Sandberg'],
+['Creativity takes courage.','Henri Matisse'],['I dream my painting and I paint my dream.','Vincent van Gogh'],['Great things are done by a series of small things brought together.','Vincent van Gogh'],
+['The privilege of a lifetime is to become who you truly are.','Carl Jung'],['I am not what happened to me, I am what I choose to become.','Carl Jung'],['Begin anywhere.','John Cage'],
+['Inspiration exists, but it has to find you working.','Pablo Picasso'],['Everything you can imagine is real.','Pablo Picasso'],['The cave you fear to enter holds the treasure you seek.','Joseph Campbell'],['Follow your bliss.','Joseph Campbell'],
+['You are allowed to be both a masterpiece and a work in progress.','Sophia Bush'],['The only way to make sense out of change is to plunge into it, move with it, and join the dance.','Alan Watts']];
+const quoteFor=d=>{const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+d.getFullYear()*7;return QUOTES[n%QUOTES.length]};
+
 const INSTR={"Barbell_Hip_Thrust": ["Begin seated on the ground with a bench directly behind you. Have a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise.", "Roll the bar so that it is directly above your hips, and lean back against the bench so that your shoulder blades are near the top of it.", "Begin the movement by driving through your feet, extending your hips vertically through the bar. Your weight should be supported by your shoulder blades and your feet. Extend as far as possible, then reverse the motion to return to the starting position."], "Stiff-Legged_Dumbbell_Deadlift": ["Grasp a couple of dumbbells holding them by your side at arm's length.", "Stand with your torso straight and your legs spaced using a shoulder width or narrower stance. The knees should be slightly bent. This is your starting position.", "Keeping the knees stationary, lower the dumbbells to over the top of your feet by bending at the waist while keeping your back straight. Keep moving forward as if you were going to pick something from the floor until you feel a stretch on the hamstrings. Exhale as you perform this movement", "Start bringing your torso up straight again by extending your hips and waist until you are back at the starting position. Inhale as you perform this movement.", "Repeat for the recommended amount of repetitions."], "Wide-Grip_Lat_Pulldown": ["Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.", "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.", "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.", "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.", "After a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement."], "Seated_Cable_Rows": ["For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.", "Lean over as you keep the natural alignment of your back and grab the V-bar handles.", "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.", "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.", "Repeat for the recommended amount of repetitions."], "One-Legged_Cable_Kickback": ["Hook a leather ankle cuff to a low cable pulley and then attach the cuff to your ankle.", "Face the weight stack from a distance of about two feet, grasping the steel frame for support.", "While keeping your knees and hips bent slightly and your abs tight, contract your glutes to slowly \"kick\" the working leg back in a semicircular arc as high as it will comfortably go as you breathe out. Tip: At full extension, squeeze your glutes for a second in order to achieve a peak contraction.", "Now slowly bring your working leg forward, resisting the pull of the cable until you reach the starting position.", "Repeat for the recommended amount of repetitions."], "Plank": ["Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.", "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."], "Dumbbell_Shoulder_Press": ["While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.", "Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.", "Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.", "Now, exhale and push the dumbbells upward until they touch at the top.", "Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling."], "Band_Assisted_Pull-Up": ["Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.", "Pull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.", "Pull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.", "After a brief pause, return to the starting position."], "Dumbbell_Bicep_Curl": ["Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.", "Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.", "Then, inhale and slowly begin to lower the dumbbells back to the starting position.", "Repeat for the recommended amount of repetitions."], "Triceps_Pushdown_-_Rope_Attachment": ["Attach a rope attachment to a high pulley and grab with a neutral grip (palms facing each other).", "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the rope with the palms facing each other. This is your starting position.", "Using the triceps, bring the rope down as you bring each side of the rope to the side of your thighs. At the end of the movement the arms are fully extended and perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.", "After holding for a second, at the contracted position, bring the rope slowly up to the starting point. Breathe in as you perform this step.", "Repeat for the recommended amount of repetitions."], "Side_Lateral_Raise": ["Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.", "While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.", "Lower the dumbbells back down slowly to the starting position as you inhale.", "Repeat for the recommended amount of repetitions."], "Dead_Bug": ["Begin lying on your back with your hands extended above you toward the ceiling.", "Bring your feet, knees, and hips up to 90 degrees.", "Exhale hard to bring your ribcage down and flatten your back onto the floor, rotating your pelvis up and squeezing your glutes. Hold this position throughout the movement. This will be your starting position.", "Initiate the exercise by extending one leg, straightening the knee and hip to bring the leg just above the ground.", "Maintain the position of your lumbar and pelvis as you perform the movement, as your back is going to want to arch."], "Goblet_Squat": ["Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.", "Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.", "At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."], "Split_Squat_with_Dumbbells": ["Position yourself into a staggered stance with the rear foot elevated and front foot forward.", "Hold a dumbbell in each hand, letting them hang at the sides. This will be your starting position.", "Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture througout the movement. Keep the front knee in line with the foot as you perform the exercise.", "At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."], "Thigh_Abductor": ["To begin, sit down on the abductor machine and select a weight you are comfortable with. When your legs are positioned properly, grip the handles on each side. Your entire upper body (from the waist up) should be stationary. This is the starting position.", "Slowly press against the machine with your legs to move them away from each other while exhaling.", "Feel the contraction for a second and begin to move your legs back to the starting position while breathing in. Note: Remember to keep your upper body stationary to prevent any injuries from occurring.", "Repeat for the recommended amount of repetitions."], "Hyperextensions_Back_Extensions": ["Lie face down on a hyperextension bench, tucking your ankles securely under the footpads.", "Adjust the upper pad if possible so your upper thighs lie flat across the wide pad, leaving enough room for you to bend at the waist without any restriction.", "With your body straight, cross your arms in front of you (my preference) or behind your head. This will be your starting position. Tip: You can also hold a weight plate for extra resistance in front of you under your crossed arms.", "Start bending forward slowly at the waist as far as you can while keeping your back flat. Inhale as you perform this movement. Keep moving forward until you feel a nice stretch on the hamstrings and you can no longer keep going without a rounding of the back. Tip: Never round the back as you perform this exercise. Also, some people can go farther than others. The key thing is that you go as far as your body allows you to without rounding the back.", "Slowly raise your torso back to the initial position as you inhale. Tip: Avoid the temptation to arch your back past a straight line. Also, do not swing the torso at any time in order to protect the back from injury."], "Cable_Crunch": ["Kneel below a high pulley that contains a rope attachment.", "Grasp cable rope attachment and lower the rope until your hands are placed next to your face.", "Flex your hips slightly and allow the weight to hyperextend the lower back. This will be your starting position.", "With the hips stationary, flex the waist as you contract the abs so that the elbows travel towards the middle of the thighs. Exhale as you perform this portion of the movement and hold the contraction for a second.", "Slowly return to the starting position as you inhale. Tip: Make sure that you keep constant tension on the abs throughout the movement. Also, do not choose a weight so heavy that the lower back handles the brunt of the work."], "Side_Bridge": []};
 const EX={
 hip:['Hip thrust','Barbell_Hip_Thrust',2.5],rdl:['Dumbbell Romanian deadlift','Stiff-Legged_Dumbbell_Deadlift',2],
@@ -164,48 +202,71 @@ lat:['Lateral raise','Side_Lateral_Raise',1],bug:['Dead bug','Dead_Bug',0],
 gob:['Goblet squat','Goblet_Squat',2],bss:['Bulgarian split squat','Split_Squat_with_Dumbbells',1],
 abd:['Hip abduction machine','Thigh_Abductor',2.5],bext:['Back extension','Hyperextensions_Back_Extensions',0],
 crunch:['Cable crunch','Cable_Crunch',2.5],side:['Side plank','Side_Bridge',5,'s']};
-const NOTE={apu:'On the assisted machine, less counterweight means harder. The app suggests going down.',bss:'Back foot resting on a bench behind you.',rdl:'Soft knees, flat back, push your hips back.',bug:'Slow and controlled; lower back stays on the floor.'};
+const NOTE={apu:'On the assisted machine, less counterweight means harder.',bss:'Back foot resting on a bench behind you.',rdl:'Soft knees, flat back, push your hips back.',bug:'Slow and controlled; lower back stays on the floor.'};
 const img=(id,n)=>'img/'+EX[id][1].toLowerCase()+'-'+n+'.jpg';
 
-/* ---------- default notebook ---------- */
+const P='stroke="var(--pur)"',C='stroke="var(--cy)"';
+const ART={
+bowl:`<path ${P} d="M40 55h110a55 40 0 0 1-110 0z"/><path ${P} d="M70 95h50"/><circle ${C} cx="78" cy="48" r="7"/><circle ${C} cx="96" cy="44" r="6"/><circle ${C} cx="112" cy="49" r="7"/><path ${P} d="M128 40l28-26"/><path ${C} d="M60 50c6-6 12-6 18 0"/>`,
+toast:`<path ${P} d="M52 96V48c0-16 12-24 26-24 6-8 34-8 40 0 14 0 26 8 26 24v48z"/><ellipse ${C} cx="98" cy="66" rx="26" ry="18"/><circle ${C} cx="98" cy="66" r="8"/><path ${P} d="M40 100h120"/>`,
+wrap:`<path ${P} d="M50 90l70-60c14-10 30 6 20 20l-60 70z"/><path ${C} d="M70 72c10 4 18 12 22 22M88 56c10 4 18 12 22 22"/><path ${P} d="M118 28l18 18"/>`,
+pasta:`<ellipse ${P} cx="96" cy="70" rx="64" ry="26"/><path ${C} d="M60 66c8-10 16 10 24 0s16 10 24 0 16 10 24 0"/><path ${C} d="M66 76c8-8 16 8 24 0s16 8 24 0 14 8 22 0"/><path ${P} d="M150 20l-30 40M158 26l-30 40"/>`,
+fish:`<ellipse ${P} cx="96" cy="72" rx="66" ry="26"/><path ${C} d="M62 70c14-16 44-16 58 0-14 16-44 16-58 0zM120 70l16-10v20z"/><circle ${C} cx="74" cy="68" r="2"/><circle ${P} cx="142" cy="60" r="10"/><path ${P} d="M142 50v20M132 60h20"/>`,
+pot:`<path ${P} d="M50 50h96v34a18 18 0 0 1-18 18H68a18 18 0 0 1-18-18z"/><path ${P} d="M40 54h10M146 54h10M46 46h104"/><path ${C} d="M76 36c-6-8 6-12 0-20M98 36c-6-8 6-12 0-20M120 36c-6-8 6-12 0-20"/>`,
+tray:`<rect ${P} x="36" y="40" width="124" height="60" rx="10"/><path ${C} d="M62 74c-4-14 16-22 24-12l12 12-10 6c-8 6-22 6-26-6z"/><circle ${C} cx="118" cy="62" r="9"/><circle ${C} cx="138" cy="80" r="7"/><circle ${P} cx="108" cy="84" r="6"/>`};
+const artFor=m=>ART[m.art]||(m.when==='Breakfast'?ART.bowl:m.when==='Lunch'?ART.wrap:ART.pot);
+
 const DEF=()=>({v:1,
 promises:[{id:'water',name:'Drink water',target:7},{id:'read',name:'Read',target:5},{id:'learn',name:'Learn something',target:5},{id:'gym',name:'Gym',target:3,auto:'gym'},{id:'create',name:'Edit or create',target:2},{id:'journal',name:'Journal',target:4,auto:'journal'}],
-days:{},journal:[],weeks:{},
+days:{},journal:[],weeks:{},events:{},
 briefs:[{id:uid(),title:'Personal edit',area:'Video',goal:'Cut one short video for myself, start to finish, as if a client asked for it.',due:key(addDays(new Date(),21)),steps:[{x:'Choose the footage and the mood',d:false},{x:'Rough cut',d:false},{x:'Colour and sound',d:false},{x:'Export and watch it with fresh eyes',d:false}],done:null},
 {id:uid(),title:'Semester',area:'Studies',goal:'Finish the semester with knowledge I can actually use.',due:'',steps:[{x:'List every deadline in one place',d:false},{x:'Plan a study block each week',d:false}],done:null}],
 north:{vision:'A disciplined, mature, independent, financially stable woman with clear professional direction, self-awareness and strong communication. Healthy in body and mind, with meaningful relationships, a rich cultural life and the discipline to execute my creative ideas.',
 values:'Ambition without being consumed by work.\nExperience life, not just optimise it.\nMy time and energy are valuable.',proud:'Keeping the promises I make to myself, and counting rest, comebacks and time with people too.',focus:''},
-body:{days:[0,2,4],next:'A',logs:[],plan:{
+body:{days:[0,2,4],next:'A',logs:[],active:null,plan:{
 A:{name:'Glutes and back',ex:[['hip',3,10],['rdl',3,10],['pull',3,10],['row',3,12],['kick',2,12],['plank',3,30]]},
 B:{name:'Arms and upper body',ex:[['press',3,10],['apu',3,8],['curl',3,12],['tri',3,12],['lat',2,12],['bug',3,10]]},
 C:{name:'Glutes and core',ex:[['gob',3,10],['bss',3,8],['abd',3,15],['bext',3,12],['crunch',3,12],['side',2,20]]}}},
-meals:[
-{id:'m1',name:'Yogurt, oats and berries',when:'Breakfast',ing:['Greek yogurt','Oats','Berries','Honey','Walnuts'],steps:['Spoon yogurt into a bowl.','Top with a handful of oats, berries and walnuts.','Finish with a little honey.']},
-{id:'m2',name:'Eggs on toast with avocado',when:'Breakfast',ing:['Eggs','Sourdough bread','Avocado','Lemon','Salt and pepper'],steps:['Toast the bread.','Mash avocado with lemon, salt and pepper and spread it on.','Scramble the eggs on low heat, stirring slowly, and pile on top.']},
-{id:'m3',name:'Chicken, rice and roast vegetables',when:'Dinner',ing:['Chicken thighs','Rice','Courgette','Peppers','Red onion','Olive oil','Paprika'],steps:['Heat the oven to 200°C.','Chop the vegetables, toss with chicken, oil, paprika and salt on a tray.','Roast about 30 minutes while the rice cooks.']},
-{id:'m4',name:'Tuna and tomato pasta',when:'Lunch',ing:['Pasta','Tuna (tin)','Cherry tomatoes','Garlic','Spinach','Olive oil','Parmesan'],steps:['Boil the pasta.','Soften sliced garlic in oil, add halved tomatoes for 5 minutes.','Stir in tuna and spinach, then the drained pasta and parmesan.']},
-{id:'m5',name:'Salmon, potatoes and greens',when:'Dinner',ing:['Salmon fillet','Baby potatoes','Green beans','Lemon','Olive oil'],steps:['Boil the potatoes about 15 minutes.','Pan-fry the salmon skin side down 4 minutes, flip for 2.','Steam the beans for the last 4 minutes; finish with lemon.']},
-{id:'m6',name:'Chickpea and spinach curry',when:'Dinner',ing:['Chickpeas (tin)','Coconut milk','Spinach','Onion','Garlic','Curry paste','Rice'],steps:['Soften chopped onion and garlic, stir in curry paste for a minute.','Add chickpeas and coconut milk, simmer 10 minutes.','Wilt in the spinach and serve with rice.']}],
-grocery:{pick:[],have:{}}});
+meals:[],grocery:{pick:[],have:{}}});
+const MEALS=[
+{id:'m1',art:'bowl',name:'Yogurt, oats and berries',when:'Breakfast',ing:['Greek yogurt','Oats','Berries','Honey','Walnuts'],steps:['Spoon yogurt into a bowl.','Top with a handful of oats, berries and walnuts.','Finish with a little honey.']},
+{id:'m2',art:'toast',name:'Eggs on toast with avocado',when:'Breakfast',ing:['Eggs','Sourdough bread','Avocado','Lemon','Salt and pepper'],steps:['Toast the bread.','Mash avocado with lemon, salt and pepper and spread it on.','Scramble the eggs on low heat, stirring slowly, and pile on top.']},
+{id:'m4',art:'pasta',name:'Tuna and tomato pasta',when:'Lunch',ing:['Pasta','Tuna (tin)','Cherry tomatoes','Garlic','Spinach','Olive oil','Parmesan'],steps:['Boil the pasta.','Soften sliced garlic in oil, add halved tomatoes for 5 minutes.','Stir in tuna and spinach, then the drained pasta and parmesan.']},
+{id:'m7',art:'wrap',name:'Chicken and avocado wrap',when:'Lunch',ing:['Tortilla wraps','Cooked chicken','Avocado','Lettuce','Cherry tomatoes','Greek yogurt','Lemon'],steps:['Stir a squeeze of lemon and salt into two spoons of yogurt.','Spread it on a wrap, add chicken, sliced avocado, lettuce and tomatoes.','Roll tightly, cut in half.']},
+{id:'m3',art:'tray',name:'Chicken, rice and roast vegetables',when:'Dinner',ing:['Chicken thighs','Rice','Courgette','Peppers','Red onion','Olive oil','Paprika'],steps:['Heat the oven to 200°C.','Chop the vegetables, toss with chicken, oil, paprika and salt on a tray.','Roast about 30 minutes while the rice cooks.']},
+{id:'m5',art:'fish',name:'Salmon, potatoes and greens',when:'Dinner',ing:['Salmon fillet','Baby potatoes','Green beans','Lemon','Olive oil'],steps:['Boil the potatoes about 15 minutes.','Pan-fry the salmon skin side down 4 minutes, flip for 2.','Steam the beans for the last 4 minutes; finish with lemon.']},
+{id:'m6',art:'pot',name:'Chickpea and spinach curry',when:'Dinner',ing:['Chickpeas (tin)','Coconut milk','Spinach','Onion','Garlic','Curry paste','Rice'],steps:['Soften chopped onion and garlic, stir in curry paste for a minute.','Add chickpeas and coconut milk, simmer 10 minutes.','Wilt in the spinach and serve with rice.']}];
 
-/* ---------- storage: this phone ---------- */
 const LS='life.v1';
 let S;
 try{S=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){S=null}
 if(!S||S.v!==1)S=DEF();
+S.events=S.events||{};
+for(const k in S.days){const d=S.days[k];if(d.plan&&d.plan.length){S.events[k]=(S.events[k]||[]).concat(d.plan.filter(r=>r.x).map(r=>({id:uid(),t:r.t||'',x:r.x})))}delete d.plan;delete d.top}
+S.promises.forEach((p,i)=>{if(!p.color)p.color=COLORS[i%COLORS.length]});
+for(const m of MEALS){const have=S.meals.find(x=>x.id===m.id);if(!have)S.meals.push(JSON.parse(JSON.stringify(m)));else if(!have.art)have.art=m.art}
+if(!('active' in S.body))S.body.active=null;
 let saveT;
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Couldn’t save on this device')}},250)};
+save();
 const today=()=>key(new Date());
-const day=k=>S.days[k]||(S.days[k]={done:{},rest:{},top:['','',''],plan:[],mood:'',well:'',proud:''});
+const day=k=>S.days[k]||(S.days[k]={done:{},rest:{},mood:'',well:'',proud:''});
 const peek=k=>S.days[k]||{done:{},rest:{}};
+const evs=k=>(S.events[k]||[]).slice().sort((a,b)=>(a.t||'99')<(b.t||'99')?-1:1);
 
-/* ---------- derived ---------- */
-const keptOn=k=>{const d=peek(k);return S.promises.filter(p=>d.done[p.id]||d.rest[p.id]).length};
-const weekCount=(pid,mon)=>{let n=0;for(let i=0;i<7;i++){const d=peek(key(addDays(mon,i)));if(d.done[pid]||d.rest[pid])n++}return n};
-const isComeback=(pid,k)=>{const d=peek(k);if(!d.done[pid])return false;const p=peek(key(addDays(parse(k),-1)));return !p.done[pid]&&!p.rest[pid]&&hasAny(pid,key(addDays(parse(k),-2)))};
-const hasAny=(pid,k)=>{for(let i=0;i<14;i++){const d=peek(key(addDays(parse(k),-i)));if(d.done[pid])return true}return false};
+const kept=(pid,k)=>{const d=peek(k);return !!(d.done[pid]||d.rest[pid])};
+const keptOn=k=>S.promises.filter(p=>kept(p.id,k)).length;
+const weekCount=(pid,mon)=>{let n=0;for(let i=0;i<7;i++)if(kept(pid,key(addDays(mon,i))))n++;return n};
 const isGymDay=d=>S.body.days.includes(dowIdx(d));
-const logToday=()=>S.body.logs.find(l=>l.date===today());
+const logOn=k=>S.body.logs.find(l=>l.date===k);
+const logToday=()=>logOn(today());
+function streak(p){
+  const now=new Date();
+  if(p.target>=7){let n=0,miss=0;for(let i=0;i<730;i++){const k=key(addDays(now,-i));if(kept(p.id,k)){n++;miss=0}else if(i>0){miss++;if(miss>=2)break}}return n?{n,u:'day'}:null}
+  let n=0;const mon=monday(now);if(weekCount(p.id,mon)>=p.target)n++;
+  for(let w=1;w<120;w++){if(weekCount(p.id,addDays(mon,-7*w))>=p.target)n++;else break}
+  return n?{n,u:'week'}:null}
+const streakTxt=p=>{const s=streak(p);return s?s.n+'-'+s.u+' streak':''};
 const lastFor=ex=>S.body.logs.filter(l=>l.ex&&l.ex[ex]).slice(-2).map(l=>l.ex[ex]);
 const suggest=(id,sets,reps)=>{
   const last=lastFor(id);const step=EX[id][2];if(!last.length)return null;
@@ -216,235 +277,258 @@ const suggest=(id,sets,reps)=>{
     return{msg:step<0?'Ready for less help: try '+kg+' kg assist':'Ready to go up: try '+kg+' kg',kg};}
   return{msg:prev.kg!==''&&prev.kg!=null?'Last time '+prev.kg+' kg':'',kg:prev.kg};};
 
-/* ---------- navigation ---------- */
-const VIEWS=[['today','Today'],['promises','Promises'],['journal','Journal'],['briefs','Briefs'],['body','Body'],['meals','Meals'],['north','North Star'],['sunday','Sunday page'],['data','Backup']];
+const VIEWS=[['today','Today'],['calendar','Calendar'],['journal','Journal'],['body','Body'],['briefs','Briefs'],['meals','Meals'],['north','North Star'],['sunday','Sunday page'],['data','Backup']];
 let view='today';
 const navs=()=>{
   $('#rail').innerHTML='<div class="brand">Life</div>'+VIEWS.map(([v,n],i)=>(i===5?'<div class="sep"></div>':'')+'<a href="#'+v+'" class="'+(view===v?'on':'')+'">'+ic(v)+n+'</a>').join('');
-  const tabs=[['today','Today'],['promises','Promises'],['journal','Journal'],['briefs','Briefs'],['body','Body'],['more','More']];
+  const tabs=[['today','Today'],['calendar','Calendar'],['journal','Journal'],['body','Body'],['briefs','Briefs'],['more','More']];
   const inMore=['meals','north','sunday','data','more'].includes(view);
   $('#tabs').innerHTML=tabs.map(([v,n])=>'<a href="#'+v+'" class="'+((view===v||(v==='more'&&inMore))?'on':'')+'">'+ic(v)+n+'</a>').join('');};
 
-/* ---------- views ---------- */
 const greet=()=>{const h=new Date().getHours();return h<5?'Late night':h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
 const MOODS=['Heavy','Low','Okay','Steady','Good','Bright'];
+const promRow=(p,k,mon)=>{const d=peek(k);return `<div class="row"><button class="check${d.done[p.id]?' on':''}${d.rest[p.id]?' rest':''}" style="--c:${p.color}" data-act="tog" data-id="${p.id}" data-k="${k}" aria-label="${esc(p.name)}">${d.done[p.id]?TICK:''}</button><span class="grow">${esc(p.name)}${d.rest[p.id]?' <span class="tag">· rest</span>':''}</span>${k===today()?`<span class="streak">${streakTxt(p)}</span>`:''}<span class="tag">${weekCount(p.id,mon)}/${p.target}</span></div>`};
 
 function vToday(){
-  const now=new Date(),k=today(),d=day(k),mon=monday(now);
+  const now=new Date(),k=today(),mon=monday(now),q=quoteFor(now);
   const tot=S.promises.length||1;
   const week=DOW.map((n,i)=>{const dk=key(addDays(mon,i));const c=keptOn(dk);return '<div class="wd'+(dk===k?' now':'')+'">'+n+'<b>'+addDays(mon,i).getDate()+'</b><div class="bar"><i style="height:'+Math.round(c/tot*100)+'%"></i></div></div>'}).join('');
-  const gym=isGymDay(now),lg=logToday();
-  const w=lg?lg.w:S.body.next,wp=S.body.plan[w];
+  const lg=logToday(),act=S.body.active,w=lg?lg.w:(act?act.w:S.body.next),wp=S.body.plan[w];
   const due=S.briefs.filter(b=>!b.done&&b.due).sort((a,b)=>a.due<b.due?-1:1).slice(0,2);
+  const list=evs(k);
   return `<section class="field">
-  <div class="dateline"><div class="bignum">${now.getDate()}</div><div><div class="sub">${greet()}</div><h1>${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][dowIdx(now)]}, ${MON[now.getMonth()]}</h1></div></div>
-  <div class="week" aria-label="Promises kept this week">${week}</div>
-  <p class="note" style="margin:10px 0 0">${keptOn(k)} of ${S.promises.length} promises kept today</p></section>
+  <div class="dateline"><div class="bignum">${now.getDate()}</div><div><div class="sub">${greet()}</div><h1>${DAYS[dowIdx(now)]}, ${MON[now.getMonth()]}</h1></div></div>
+  <div class="quote"><q>${esc(q[0])}</q><span>${esc(q[1])}</span></div>
+  <div class="week" aria-label="Promises kept this week">${week}</div></section>
   <div class="grid2" style="margin-top:16px">
-   <section class="card"><h3>Three things that matter today</h3>
-    ${d.top.map((t,i)=>`<input class="line-in" type="text" id="top${i}" data-f="top" data-i="${i}" value="${esc(t)}" placeholder="${['The most important thing','Then this','And this, if there’s room'][i]}">`).join('')}</section>
-   <section class="card"><h3>Today’s promises</h3>
-    ${S.promises.map(p=>`<div class="row"><button class="check${d.done[p.id]?' on':''}${d.rest[p.id]?' rest':''}" data-act="tog" data-id="${p.id}" aria-label="${esc(p.name)}">${d.done[p.id]?TICK:''}</button><span class="grow">${esc(p.name)}${d.rest[p.id]?' <span class="tag">· rest day</span>':''}</span><span class="tag">${weekCount(p.id,mon)}/${p.target} this week</span></div>`).join('')}
-    <p class="note" style="margin-top:8px">Tap once for done, twice for a planned rest day, which counts too.</p></section>
+   <section class="card"><h3>Today’s promises</h3>${S.promises.map(p=>promRow(p,k,mon)).join('')}</section>
+   <div style="display:grid;gap:16px;align-content:start">
+   <section class="card">${isGymDay(now)||lg||act?`<h3>${lg?'Done today':'Gym today'} · Workout ${w}</h3><p class="sub">${esc(wp.name)}</p>
+     <div style="display:flex;gap:8px;margin:8px 0 14px">${wp.ex.slice(0,4).map(e=>`<img src="${img(e[0],0)}" alt="" style="width:25%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--field)">`).join('')}</div>
+     <a class="btn ${lg?'':'c'}" href="#body">${lg?'See your session':act?'Continue workout':'Start workout'}</a>`
+     :`<h3>Rest from the gym</h3><p class="sub" style="margin:0">Next up: Workout ${S.body.next}, ${esc(S.body.plan[S.body.next].name.toLowerCase())}</p><a class="link" href="#body">Train anyway</a>`}</section>
+   <section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Plan of the day</h3><a class="link" href="#calendar" data-act="calToday">+ Add</a></div>
+    ${list.length?list.map(e=>`<div class="row"><span class="tag" style="width:46px;color:var(--cy)">${esc(e.t||'·')}</span><span class="grow">${esc(e.x)}</span></div>`).join(''):'<p class="sub" style="margin:4px 0 0">Nothing planned.</p>'}
+    ${due.length?'<p class="tag" style="margin:10px 0 0;white-space:normal">Due soon: '+due.map(b=>esc(b.title)+' · '+fmt(b.due)).join(', ')+'</p>':''}</section>
+   </div></div>`;}
+
+let calM=null,calSel=null;
+function vCalendar(){
+  const now=new Date();if(!calM)calM=new Date(now.getFullYear(),now.getMonth(),1);if(!calSel)calSel=today();
+  const y=calM.getFullYear(),m=calM.getMonth(),off=dowIdx(new Date(y,m,1)),len=new Date(y,m+1,0).getDate(),tk=today();
+  let cells=DOW.map(d=>`<div class="dn">${d[0]}</div>`).join('');
+  for(let i=0;i<off;i++)cells+='<div class="cell out"></div>';
+  for(let i=1;i<=len;i++){const dt=new Date(y,m,i),k=key(dt),d=peek(k),e=evs(k),lg=logOn(k);
+    const dots=S.promises.filter(p=>p.auto!=='gym').map(p=>d.done[p.id]?`<i style="--c:${p.color}"></i>`:d.rest[p.id]?`<i class="r" style="--c:${p.color}"></i>`:'').join('');
+    const gym=lg?'<div class="gl"></div>':(k>=tk&&isGymDay(dt)?'<div class="gl plan"></div>':'');
+    cells+=`<button class="cell${k===tk?' today':''}${k===calSel?' sel':''}" data-act="calsel" data-k="${k}"><span class="n">${i}</span>${gym}<div class="dots">${dots}</div>${e.slice(0,2).map(x=>`<span class="ev">${esc((x.t?x.t+' ':'')+x.x)}</span>`).join('')}${e.length?'<span class="evdot"></span>':''}</button>`}
+  const sk=calSel,sd=parse(sk),slg=logOn(sk),list=evs(sk),mon=monday(sd);
+  const gymLine=slg?`<p class="hint" style="margin:0 0 6px">Gym · Workout ${slg.w} done</p>`:(sk>=tk&&isGymDay(sd)?`<p class="hint" style="margin:0 0 6px">Gym · Workout ${S.body.next} planned</p>`:'');
+  return `<div class="calhead"><button class="x" data-act="calprev" aria-label="Previous month" style="font-size:22px">‹</button><h1>${MON[m]} <span class="sub serif" style="font-size:.6em">${y}</span></h1><button class="x" data-act="calnext" aria-label="Next month" style="font-size:22px">›</button></div>
+  <div class="cal">${cells}</div>
+  <div class="grid2" style="margin-top:18px">
+   <section class="card"><h3>${DAYS[dowIdx(sd)]} ${sd.getDate()} ${MON[sd.getMonth()]}</h3>${gymLine}
+    ${list.map(e=>`<div class="row" style="gap:8px"><input type="time" style="width:128px;flex:none" data-f="evt" data-k="${sk}" data-id="${e.id}" value="${esc(e.t)}"><input type="text" data-f="evx" data-k="${sk}" data-id="${e.id}" value="${esc(e.x)}"><button class="x" data-act="evdel" data-k="${sk}" data-id="${e.id}" aria-label="Remove">✕</button></div>`).join('')}
+    <div style="display:flex;gap:8px;margin-top:10px"><input type="time" id="nt" style="width:112px;flex:none"><input type="text" id="nx" placeholder="Add to this day" data-enter="evadd"><button class="btn s p" data-act="evadd">Add</button></div></section>
+   <section class="card"><h3>Promises</h3>${S.promises.map(p=>promRow(p,sk,mon)).join('')}</section>
   </div>
-  <div class="grid2" style="margin-top:16px">
-   <section class="card">${gym||lg?`<h3>${lg?'Done today':'Gym today'} · Workout ${w}</h3><p class="sub">${esc(wp.name)} · ${wp.ex.length} exercises</p>
-     <div style="display:flex;gap:8px;margin:8px 0 12px">${wp.ex.slice(0,4).map(e=>`<img src="${img(e[0],0)}" alt="" style="width:25%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--field)">`).join('')}</div>
-     <a class="btn ${lg?'':'p'}" href="#body">${lg?'See your session':'Start workout'}</a>`
-     :`<h3>Rest from the gym today</h3><p class="sub">Next up: Workout ${S.body.next}, ${esc(S.body.plan[S.body.next].name.toLowerCase())}.</p><a class="link" href="#body">Train anyway</a>`}</section>
-   <section class="card"><h3>Plan of the day</h3>
-    ${d.plan.map((r,i)=>`<div class="row" style="gap:8px"><input type="time" style="width:112px;flex:none" data-f="plant" data-i="${i}" value="${esc(r.t)}"><input type="text" data-f="planx" data-i="${i}" value="${esc(r.x)}" placeholder="What’s happening"><button class="x" data-act="delplan" data-i="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="sub">Nothing scheduled yet.</p>'}
-    <button class="link" data-act="addplan">+ Add to the day</button>
-    ${due.length?'<p class="note" style="margin-top:6px">Due soon: '+due.map(b=>esc(b.title)+' ('+fmt(b.due)+')').join(', ')+'</p>':''}</section>
-  </div>
-  <section class="card" style="margin-top:16px"><h3>This evening</h3><p class="sub">How did today feel?</p>
+  <section class="card" style="margin-top:16px"><h3>Your promises</h3>
+   ${S.promises.map(p=>`<div class="row" style="gap:10px"><button class="swatch" style="--c:${p.color}" data-act="pcolor" data-id="${p.id}" aria-label="Change colour"></button><input type="text" class="line-in" style="padding:6px 0" data-f="pname" data-id="${p.id}" value="${esc(p.name)}"><select data-f="ptarget" data-id="${p.id}" style="width:64px;flex:none;min-height:36px;padding:2px 6px" aria-label="Times a week">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}"${n===p.target?' selected':''}>${n}×</option>`).join('')}</select><span class="tag">a week</span>${p.auto?'':`<button class="x" data-act="delprom" data-id="${p.id}" aria-label="Remove promise">✕</button>`}</div>`).join('')}
+   <button class="link" data-act="addprom">+ New promise</button>
+   <p class="sub" style="margin:14px 0 8px">Gym days</p><div class="chips">${DOW.map((d,i)=>`<button class="chip${S.body.days.includes(i)?' on':''}" data-act="gday" data-i="${i}">${d}</button>`).join('')}</div></section>`;}
+
+let jq='',prompt=0,jopen=null,jdelArm=null;
+const PROMPTS=['What’s taking up the most space in your head right now?','What did you do today that past-you would be proud of?','Where did your energy go this week, and who gave some back?','What are you avoiding, and what’s the smallest first step?','What would make tomorrow feel well used?','What do you want more of in your life?','What decision is on your mind, and what do you already know about it?'];
+let draft={text:'',g:['','',''],p:''};
+function vJournal(){
+  const d=day(today());
+  const list=S.journal.filter(e=>!jq||(e.text+' '+(e.g||[]).join(' ')).toLowerCase().includes(jq.toLowerCase())).slice().reverse();
+  return `<div class="head"><h1>Journal</h1></div>
+  <section class="field"><h3>This evening</h3><p class="sub">How did today feel?</p>
    <div class="chips" style="margin:8px 0 14px">${MOODS.map(m=>`<button class="chip${d.mood===m?' on':''}" data-act="mood" data-m="${m}">${m}</button>`).join('')}</div>
    <div class="grid2"><label>What went well<textarea id="well" data-f="well" placeholder="Small things count.">${esc(d.well)}</textarea></label>
-   <label>What I’m proud of<textarea id="proud" data-f="proud" placeholder="A promise kept, a hard thing done, a rest taken.">${esc(d.proud)}</textarea></label></div></section>`;}
-
-function vPromises(){
-  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),off=dowIdx(first),len=new Date(y,m+1,0).getDate(),mon=monday(now);
-  const grid=p=>{let h=DOW.map(d=>'<span style="background:none;aspect-ratio:auto">'+d[0]+'</span>').join('');for(let i=0;i<off;i++)h+='<span class="out"></span>';
-    for(let i=1;i<=len;i++){const k=key(new Date(y,m,i)),d=peek(k);h+='<span class="'+(d.done[p.id]?'on':'')+(d.rest[p.id]?' rest':'')+(isComeback(p.id,k)?' back':'')+(k===today()?' today':'')+'" title="'+fmt(k)+'">'+i+'</span>'}return h};
-  return `<div class="head"><div><h1>Promises</h1><p class="sub">${MON[m]} · track consistently, forgive easily</p></div><button class="btn" data-act="addprom">+ New promise</button></div>
-  <div class="grid2">${S.promises.map(p=>{const c=weekCount(p.id,mon);return `<section class="card">
-   <div style="display:flex;align-items:center;gap:8px"><input type="text" class="line-in serif" style="font-size:22px;padding:4px 0" data-f="pname" data-id="${p.id}" value="${esc(p.name)}"><button class="x" data-act="delprom" data-id="${p.id}" aria-label="Remove promise">✕</button></div>
-   <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0"><span class="sub">${c} of <select data-f="ptarget" data-id="${p.id}" style="width:auto;min-height:34px;padding:2px 8px">${[1,2,3,4,5,6,7].map(n=>`<option${n===p.target?' selected':''}>${n}</option>`).join('')}</select> this week</span>${c>=p.target?'<span class="done-flag">kept</span>':''}</div>
-   <div class="prog" style="margin-bottom:12px"><i style="width:${Math.min(100,c/p.target*100)}%"></i></div>
-   <div class="month">${grid(p)}</div></section>`}).join('')}</div>
-  <p class="note" style="margin-top:14px">Filled: done. Dashed: planned rest, which counts as keeping it. A small dot: a comeback after a missed day.${S.promises.some(p=>p.auto)?' Gym ticks itself when you finish a workout, Journal when you write.':''}</p>`;}
-
-let jq='',prompt=0,jopen=null;
-const PROMPTS=['What’s taking up the most space in your head right now?','What did you do today that past-you would be proud of?','Where did your energy go this week, and who gave some back?','What are you avoiding, and what’s the smallest first step?','What would make tomorrow feel well used?','What do you want more of in your life?','What decision is on your mind, and what do you already know about it?'];
-let draft={text:'',mood:'',g:['','',''],p:''};
-function vJournal(){
-  const list=S.journal.filter(e=>!jq||(e.text+' '+(e.g||[]).join(' ')).toLowerCase().includes(jq.toLowerCase())).slice().reverse();
-  return `<div class="head"><div><h1>Journal</h1><p class="sub">Private. It lives only on this phone.</p></div></div>
-  <section class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="sub">${draft.p?esc(draft.p):'Write freely, or take a prompt.'}</span><button class="link" data-act="prompt">${draft.p?'Another prompt':'Give me a prompt'}</button></div>
+   <label>What I’m proud of<textarea id="proud" data-f="proud" placeholder="A promise kept, a hard thing done, a rest taken.">${esc(d.proud)}</textarea></label></div></section>
+  <section class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3>${draft.p?esc(draft.p):'Write'}</h3><button class="link" data-act="prompt">${draft.p?'Another prompt':'Prompt'}</button></div>
    <textarea id="jtext" data-f="jtext" style="min-height:180px;margin-top:6px" placeholder="Start anywhere.">${esc(draft.text)}</textarea>
-   <p class="sub" style="margin:12px 0 6px">Mood</p><div class="chips">${MOODS.map(m=>`<button class="chip${draft.mood===m?' on':''}" data-act="jmood" data-m="${m}">${m}</button>`).join('')}</div>
-   <p class="sub" style="margin:14px 0 0">Three things I’m grateful for</p>${draft.g.map((g,i)=>`<input class="line-in" type="text" id="jg${i}" data-f="jg" data-i="${i}" value="${esc(g)}" placeholder="${i+1}.">`).join('')}
+   <p class="sub" style="margin:14px 0 0">Grateful for</p>${draft.g.map((g,i)=>`<input class="line-in" type="text" id="jg${i}" data-f="jg" data-i="${i}" value="${esc(g)}" placeholder="${i+1}.">`).join('')}
    <div style="margin-top:14px"><button class="btn p" data-act="jsave">Save entry</button></div></section>
   <div class="head" style="margin:28px 0 8px"><h2 style="margin:0">Past entries</h2><input type="text" id="jq" data-f="jq" value="${esc(jq)}" placeholder="Search" style="max-width:220px"></div>
   ${list.length?list.map(e=>`<article class="entry"><div style="display:flex;justify-content:space-between;gap:10px"><span class="serif">${fmt(e.date)}</span><span class="tag">${esc(e.mood||'')}</span></div>
-   ${e.p?`<p class="note" style="margin:2px 0 6px">${esc(e.p)}</p>`:''}
-   ${jopen===e.id?`<textarea data-f="jedit" data-id="${e.id}">${esc(e.text)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn s" data-act="jclose">Done</button><button class="btn s" data-act="jdel" data-id="${e.id}">${e._del?'Tap again to delete':'Delete'}</button></div>`
+   ${e.p?`<p class="tag" style="margin:2px 0 6px;white-space:normal">${esc(e.p)}</p>`:''}
+   ${jopen===e.id?`<textarea data-f="jedit" data-id="${e.id}">${esc(e.text)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn s" data-act="jclose">Done</button><button class="btn s" data-act="jdel" data-id="${e.id}">${jdelArm===e.id?'Tap again to delete':'Delete'}</button></div>`
    :`<p style="white-space:pre-wrap;margin:4px 0">${esc(e.text.length>320?e.text.slice(0,320)+'…':e.text)}</p><button class="link" data-act="jopen" data-id="${e.id}">Open</button>`}
-   ${(e.g||[]).filter(Boolean).length?`<p class="note">Grateful for: ${e.g.filter(Boolean).map(esc).join(' · ')}</p>`:''}</article>`).join('')
-  :`<div class="empty">${jq?'Nothing matches that search.':'Your entries will gather here. The first one can be one sentence.'}</div>`}`;}
+   ${(e.g||[]).filter(Boolean).length?`<p class="tag" style="white-space:normal">Grateful for ${e.g.filter(Boolean).map(esc).join(' · ')}</p>`:''}</article>`).join('')
+  :`<div class="empty">${jq?'Nothing matches.':'Your entries will gather here.'}</div>`}`;}
 
 function vBriefs(){
   const open=S.briefs.filter(b=>!b.done),done=S.briefs.filter(b=>b.done);
   const card=b=>{const n=b.steps.length,c=b.steps.filter(s=>s.d).length,left=b.due?Math.round((parse(b.due)-parse(today()))/864e5):null;
    return `<section class="card"><div style="display:flex;gap:8px;align-items:flex-start"><div class="grow"><span class="tag">${esc(b.area||'Brief')} · client: me</span>
     <input type="text" class="line-in serif" style="font-size:24px;padding:2px 0" data-f="btitle" data-id="${b.id}" value="${esc(b.title)}"></div><button class="x" data-act="bdel" data-id="${b.id}" aria-label="Remove brief">✕</button></div>
-    <textarea data-f="bgoal" data-id="${b.id}" style="min-height:64px;margin:8px 0" placeholder="The goal, in one or two sentences">${esc(b.goal)}</textarea>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="sub" style="display:flex;gap:8px;align-items:center">Deadline<input type="date" data-f="bdue" data-id="${b.id}" value="${esc(b.due)}" style="width:auto"></label>${left!==null&&!b.done?`<span class="tag">${left<0?Math.abs(left)+' days late':left===0?'due today':'in '+left+' days'}</span>`:''}</div>
-    <div class="prog" style="margin:14px 0 6px"><i style="width:${n?c/n*100:0}%"></i></div><p class="note">${c} of ${n} steps</p>
+    <textarea data-f="bgoal" data-id="${b.id}" style="min-height:64px;margin:8px 0" placeholder="The goal">${esc(b.goal)}</textarea>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="sub" style="display:flex;gap:8px;align-items:center">Deadline<input type="date" data-f="bdue" data-id="${b.id}" value="${esc(b.due)}" style="width:auto"></label>${left!==null&&!b.done?`<span class="tag" style="color:var(--cy)">${left<0?Math.abs(left)+' days late':left===0?'due today':'in '+left+' days'}</span>`:''}</div>
+    <div class="prog" style="margin:14px 0 6px"><i style="width:${n?c/n*100:0}%"></i></div><p class="tag">${c} of ${n} steps</p>
     ${b.steps.map((s,i)=>`<div class="row"><button class="check${s.d?' on':''}" data-act="bstep" data-id="${b.id}" data-i="${i}" aria-label="Step done">${s.d?TICK:''}</button><span class="grow"${s.d?' style="text-decoration:line-through;color:var(--soft)"':''}>${esc(s.x)}</span><button class="x" data-act="bsdel" data-id="${b.id}" data-i="${i}" aria-label="Remove step">✕</button></div>`).join('')}
     <div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="ns-${b.id}" placeholder="Add a step" data-enter="bsadd" data-id="${b.id}"><button class="btn s" data-act="bsadd" data-id="${b.id}">Add</button></div>
-    ${b.done?`<p class="done-flag" style="margin-top:12px">Delivered ${fmt(b.done)}</p><button class="link" data-act="bundo" data-id="${b.id}">Reopen</button>`:(n&&c===n?`<button class="btn p" style="margin-top:12px" data-act="bdeliver" data-id="${b.id}">Deliver it</button>`:'')}</section>`};
-  return `<div class="head"><div><h1>Briefs</h1><p class="sub">Projects where you are your own client</p></div><button class="btn" data-act="badd">+ New brief</button></div>
-  ${open.length?`<div class="grid2">${open.map(card).join('')}</div>`:'<div class="empty">No open briefs. What would you take on if a client asked?</div>'}
+    ${b.done?`<p class="flag" style="margin-top:12px">Delivered ${fmt(b.done)}</p><button class="link" data-act="bundo" data-id="${b.id}">Reopen</button>`:(n&&c===n?`<button class="btn p" style="margin-top:12px" data-act="bdeliver" data-id="${b.id}">Deliver it</button>`:'')}</section>`};
+  return `<div class="head"><h1>Briefs</h1><button class="btn" data-act="badd">+ New brief</button></div>
+  ${open.length?`<div class="grid2">${open.map(card).join('')}</div>`:'<div class="empty">No open briefs.</div>'}
   ${done.length?`<h2>Delivered</h2><div class="grid2">${done.map(card).join('')}</div>`:''}`;}
 
-let btab='workout',cur=null,flip={};
-const blankSession=w=>({w,ex:Object.fromEntries(S.body.plan[w].ex.map(([id,sets,reps])=>{const sg=suggest(id,sets,reps);return[id,{kg:sg&&sg.kg!=null?sg.kg:'',reps:Array(sets).fill('')}]}))});
-function spark(vals){if(vals.length<2)return '<p class="note">Log two sessions to see the line.</p>';const W=240,H=42,mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;
+let btab='workout',flip={},wquitArm=false;
+function spark(vals){if(vals.length<2)return '';const W=240,H=42,mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;
   const pts=vals.map((v,i)=>[(i/(vals.length-1))*(W-8)+4,H-6-((v-mn)/r)*(H-12)]);
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--plum)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="3.5" fill="var(--plum)"/></svg>`}
-function exBlock(id,sets,reps,editable,w){
-  const e=EX[id],sg=suggest(id,sets,reps),sec=e[3]==='s',s=cur&&cur.ex[id],st=INSTR[e[1]]||[];
-  return `<div class="ex"><img src="${img(id,flip[id]?1:0)}" alt="${esc(e[0])}" data-act="flip" data-id="${id}" loading="lazy">
-  <div><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(e[0])}</strong><span class="tag">${sets} × ${reps}${sec?' s':''}</span></div>
-  ${sg&&sg.msg?`<div class="hint">${esc(sg.msg)}</div>`:''}
-  ${editable&&s?`<div class="sets">${sec||e[2]===0?'':`<input type="number" inputmode="decimal" step="0.5" data-f="kg" data-id="${id}" value="${esc(s.kg)}" placeholder="kg" aria-label="Weight in kg"><span class="tag">kg</span>`}
-   ${s.reps.map((r,i)=>`<input type="number" inputmode="numeric" data-f="rep" data-id="${id}" data-i="${i}" value="${esc(r)}" placeholder="${reps}" aria-label="Set ${i+1}">`).join('')}<span class="tag">${sec?'seconds':'reps'}</span></div>`:''}
-  ${!editable?`<div class="sets"><label class="tag">Sets <input type="number" data-f="psets" data-w="${w}" data-id="${id}" value="${sets}" style="width:56px;min-height:36px"></label><label class="tag">${sec?'Seconds':'Reps'} <input type="number" data-f="preps" data-w="${w}" data-id="${id}" value="${reps}" style="width:64px;min-height:36px"></label></div>`:''}
-  <details><summary>How to do it</summary>${NOTE[id]?`<p class="hint" style="margin:4px 0">${esc(NOTE[id])}</p>`:''}<ol class="steps">${st.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol></details></div></div>`}
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--cy)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="3.5" fill="var(--cy)"/></svg>`}
+const howTo=id=>{const st=INSTR[EX[id][1]]||[];return `<details><summary>How to do it</summary>${NOTE[id]?`<p class="hint" style="margin:4px 0">${esc(NOTE[id])}</p>`:''}<ol class="steps">${st.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol></details>`};
+const unit=id=>EX[id][3]==='s'?'s':'reps';
+const hasKg=id=>EX[id][3]!=='s'&&EX[id][2]!==0;
+function newSession(w){return{w,i:0,ex:S.body.plan[w].ex.map(([id,sets,reps])=>{const sg=suggest(id,sets,reps);return{id,sets,reps,kg:sg&&sg.kg!=null?sg.kg:'',r:Array(sets).fill(''),done:false}})}}
 function vBody(){
-  const lg=logToday(),w=lg?lg.w:S.body.next,plan=S.body.plan[w];
-  if(!cur||cur.w!==w)cur=lg?JSON.parse(JSON.stringify(lg)):blankSession(w);
+  const lg=logToday(),act=S.body.active,w=act?act.w:lg?lg.w:S.body.next,plan=S.body.plan[w];
   const tabs=[['workout','Workout'],['plan','My plan'],['progress','Progress']];
-  let h=`<div class="head"><div><h1>Body</h1><p class="sub">Getting stronger, one session at a time</p></div></div>
-  <section class="card" style="margin-bottom:16px"><p class="sub" style="margin-bottom:8px">My gym days</p><div class="chips">${DOW.map((d,i)=>`<button class="chip${S.body.days.includes(i)?' on':''}" data-act="gday" data-i="${i}">${d}</button>`).join('')}</div>
-  <p class="note" style="margin:10px 0 0">${S.body.days.length} days a week. Workouts rotate A → B → C, so a missed day just moves the next one along.</p></section>
-  <div class="chips" style="margin-bottom:14px">${tabs.map(([t,n])=>`<button class="chip${btab===t?' on':''}" data-act="btab" data-t="${t}">${n}</button>`).join('')}</div>`;
+  let h=`<div class="head"><h1>Body</h1></div><div class="chips" style="margin-bottom:16px">${tabs.map(([t,n])=>`<button class="chip${btab===t?' on':''}" data-act="btab" data-t="${t}">${n}</button>`).join('')}</div>`;
   if(btab==='workout'){
-    h+=`<section class="card"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap"><div><span class="tag">${lg?'Logged today':isGymDay(new Date())?'Today':'Next workout'}</span><h2 style="margin:2px 0">Workout ${w} · ${esc(plan.name)}</h2></div>
-    ${lg?'':`<div class="chips">${['A','B','C'].map(x=>`<button class="chip${x===w?' on':''}" data-act="pickw" data-w="${x}">${x}</button>`).join('')}</div>`}</div>
-    <p class="note">Warm up 5–10 minutes. Rest 60–90 seconds between sets. Tap a picture to see the other half of the movement.</p>
-    ${plan.ex.map(([id,sets,reps])=>exBlock(id,sets,reps,true,w)).join('')}
-    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">${lg?`<button class="btn p" data-act="wsave">Update session</button><span class="done-flag" style="align-self:center">Done today. Proud of you.</span>`:`<button class="btn p" data-act="wsave">Finish workout</button>`}</div></section>`;
+    if(act){const n=act.ex.length,c=act.ex.filter(e=>e.done).length,e=act.ex[act.i];
+      h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="sub">Workout ${act.w} · ${esc(plan.name)}</span><span class="tag">${c} of ${n}</span></div><div class="prog" style="margin-bottom:12px"><i style="width:${c/n*100}%"></i></div>`;
+      h+=act.ex.map((x,i)=>x.done&&i!==act.i?`<div class="ex done"><img src="${img(x.id,0)}" alt=""><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(EX[x.id][0])}</span><button class="x" data-act="wgo" data-i="${i}" aria-label="Open again">${TK(18,'var(--cy)')}</button></div></div>`:'').join('');
+      if(c<n||act.re){const sg=suggest(e.id,e.sets,e.reps);
+        h+=`<article class="now" style="margin:12px 0"><img src="${img(e.id,flip[e.id]?1:0)}" alt="${esc(EX[e.id][0])}" data-act="flip" data-id="${e.id}"><div class="in">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h2 style="margin:0">${esc(EX[e.id][0])}</h2><span class="tag">${e.sets} × ${e.reps}${EX[e.id][3]==='s'?' s':''}</span></div>
+        ${sg&&sg.msg?`<p class="hint" style="margin:4px 0 0">${esc(sg.msg)}</p>`:''}
+        <div class="sets">${hasKg(e.id)?`<input type="number" inputmode="decimal" step="0.5" data-f="akg" value="${esc(e.kg)}" placeholder="kg" aria-label="Weight in kg"><span class="tag" style="margin-right:6px">kg</span>`:''}
+        ${e.r.map((r,i)=>`<input type="number" inputmode="numeric" data-f="arep" data-i="${i}" value="${esc(r)}" placeholder="${e.reps}" aria-label="Set ${i+1}">`).join('')}<span class="tag">${unit(e.id)}</span></div>
+        ${howTo(e.id)}
+        <button class="btn c big" style="margin-top:10px" data-act="wdone">${e.done?'Save':'Done'} ${TK(20,'currentColor')}</button>
+        <div style="display:flex;justify-content:space-between"><button class="link" data-act="wskip">Skip</button><button class="link" data-act="wquit" style="color:var(--soft)">${wquitArm?'Tap again to stop':'Stop workout'}</button></div></div></article>`;}
+      const up=act.ex.filter((x,i)=>!x.done&&i!==act.i);
+      if(up.length)h+=`<p class="tag" style="margin:4px 0 0">Next: ${esc(EX[up[0].id][0])}${up.length>1?' and '+(up.length-1)+' more':''}</p>`;
+      if(c===n)h+=`<button class="btn p big" style="margin-top:14px" data-act="wfinish">Finish workout</button>`;
+    }else if(lg){
+      h+=`<section class="card"><span class="flag">Done today</span><h2 style="margin:2px 0 10px">Workout ${lg.w} · ${esc(S.body.plan[lg.w].name)}</h2>
+       ${Object.entries(lg.ex).map(([id,e])=>`<div class="ex"><img src="${img(id,0)}" alt=""><div><div>${esc(EX[id][0])}</div><span class="tag">${hasKg(id)&&e.kg!==''?esc(e.kg)+' kg · ':''}${e.reps.filter(r=>r!=='').map(esc).join(' / ')} ${unit(id)}</span></div></div>`).join('')}</section>`;
+    }else{
+      h+=`<section class="card"><span class="tag">${isGymDay(new Date())?'Today':'Next workout'}</span><h2 style="margin:2px 0 12px">Workout ${w} · ${esc(plan.name)}</h2>
+       <div class="chips" style="margin-bottom:14px">${['A','B','C'].map(x=>`<button class="chip${x===w?' on':''}" data-act="pickw" data-w="${x}">${x}</button>`).join('')}</div>
+       ${plan.ex.map(([id,sets,reps])=>`<div class="ex"><img src="${img(id,0)}" alt=""><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(EX[id][0])}</span><span class="tag">${sets} × ${reps}${EX[id][3]==='s'?' s':''}</span></div></div>`).join('')}
+       <button class="btn c big" style="margin-top:16px" data-act="wstart">Start workout</button></section>`;}
   }else if(btab==='plan'){
     h+=['A','B','C'].map(x=>`<section class="card" style="margin-bottom:16px"><span class="tag">Workout ${x}</span><input type="text" class="line-in serif" style="font-size:24px;padding:2px 0" data-f="wname" data-w="${x}" value="${esc(S.body.plan[x].name)}">
-     ${S.body.plan[x].ex.map(([id,sets,reps])=>exBlock(id,sets,reps,false,x)).join('')}</section>`).join('')+'<p class="note">Change sets and reps here as you get stronger. Images and instructions: free-exercise-db (public domain).</p>';
+     ${S.body.plan[x].ex.map(([id,sets,reps])=>`<div class="ex" style="align-items:start"><img src="${img(id,0)}" alt=""><div><div>${esc(EX[id][0])}</div><div class="sets" style="margin-top:6px"><label class="tag">Sets <input type="number" data-f="psets" data-w="${x}" data-id="${id}" value="${sets}" style="width:56px;min-height:36px;font-size:16px"></label><label class="tag">${EX[id][3]==='s'?'Seconds':'Reps'} <input type="number" data-f="preps" data-w="${x}" data-id="${id}" value="${reps}" style="width:64px;min-height:36px;font-size:16px"></label></div>${howTo(id)}</div></div>`).join('')}</section>`).join('');
   }else{
     const ids=Object.keys(EX).filter(id=>S.body.logs.some(l=>l.ex&&l.ex[id]));
-    h+=`<section class="card"><h3>${S.body.logs.length} workouts logged</h3><p class="sub">${S.body.logs.filter(l=>parse(l.date)>=addDays(new Date(),-28)).length} in the last four weeks</p></section>
-    <div class="grid2" style="margin-top:16px">${ids.length?ids.map(id=>{const sec=EX[id][3]==='s';const vals=S.body.logs.filter(l=>l.ex&&l.ex[id]).map(l=>{const e=l.ex[id];return sec||EX[id][2]===0?Math.max(0,...e.reps.map(Number)):Number(e.kg)||0});
-     return `<section class="card"><div style="display:flex;justify-content:space-between"><strong>${esc(EX[id][0])}</strong><span class="serif" style="font-size:22px">${vals[vals.length-1]}${sec?' s':EX[id][2]===0?' reps':' kg'}</span></div>${spark(vals)}</section>`}).join('')
-     :'<div class="empty">Finish your first workout and your strength lines start here.</div>'}</div>`;}
+    h+=`<section class="card"><h3>${S.body.logs.length} workout${S.body.logs.length===1?'':'s'}</h3><p class="sub" style="margin:0">${S.body.logs.filter(l=>parse(l.date)>=addDays(new Date(),-28)).length} in the last four weeks</p></section>
+    <div class="grid2" style="margin-top:16px">${ids.length?ids.map(id=>{const vals=S.body.logs.filter(l=>l.ex&&l.ex[id]).map(l=>{const e=l.ex[id];return hasKg(id)?Number(e.kg)||0:Math.max(0,...e.reps.map(Number))});
+     return `<section class="card"><div style="display:flex;justify-content:space-between"><strong>${esc(EX[id][0])}</strong><span class="serif" style="font-size:22px;color:var(--cy)">${vals[vals.length-1]}${hasKg(id)?' kg':' '+unit(id)}</span></div>${spark(vals)}</section>`}).join('')
+     :'<div class="empty">Your strength lines start after your first workout.</div>'}</div>`;}
   return h;}
 
 function vMeals(){
   const pick=S.grocery.pick,items=[...new Set(S.meals.filter(m=>pick.includes(m.id)).flatMap(m=>m.ing))];
-  return `<div class="head"><div><h1>Meals</h1><p class="sub">Learning to cook, one go-to meal at a time</p></div><button class="btn" data-act="madd">+ New meal</button></div>
-  <section class="card" style="margin-bottom:16px"><h3>This week’s shopping</h3><p class="sub">Tick “cook this week” on meals below to build the list.</p>
-   ${items.length?items.map(it=>`<div class="row"><button class="check${S.grocery.have[it]?' on':''}" data-act="have" data-x="${esc(it)}" aria-label="Got it">${S.grocery.have[it]?TICK:''}</button><span class="grow"${S.grocery.have[it]?' style="text-decoration:line-through;color:var(--soft)"':''}>${esc(it)}</span></div>`).join('')+'<button class="link" data-act="gclear">Clear the list</button>':''}</section>
-  <div class="grid2">${S.meals.map(m=>`<section class="card"><span class="tag">${esc(m.when||'')}</span>
+  const sec=w=>`<div class="head" style="margin:30px 0 12px"><h2 style="margin:0">${w}</h2><button class="link" data-act="madd" data-w="${w}">+ Add</button></div>
+   <div class="grid2">${S.meals.filter(m=>(m.when||'Dinner')===w).map(m=>`<section class="card meal"><div class="art"><svg viewBox="0 0 196 120">${artFor(m)}</svg></div><div class="in">
    <input type="text" class="line-in serif" style="font-size:22px;padding:2px 0" data-f="mname" data-id="${m.id}" value="${esc(m.name)}">
-   <button class="chip${pick.includes(m.id)?' on':''}" style="margin:10px 0" data-act="mpick" data-id="${m.id}">${pick.includes(m.id)?'Cooking this week':'Cook this week'}</button>
-   <details><summary>Ingredients and steps</summary><p class="sub" style="margin:6px 0 2px">Ingredients, one per line</p><textarea data-f="ming" data-id="${m.id}" style="min-height:90px">${esc(m.ing.join('\n'))}</textarea>
-   <p class="sub" style="margin:10px 0 2px">Steps, one per line</p><textarea data-f="msteps" data-id="${m.id}">${esc(m.steps.join('\n'))}</textarea><button class="link" data-act="mdel" data-id="${m.id}">Remove meal</button></details></section>`).join('')}</div>
-  <p class="note" style="margin-top:14px">Six starter meals to get you going. Change them, or add the ones you love.</p>`;}
+   <button class="chip${pick.includes(m.id)?' on':''}" style="margin:10px 0 0" data-act="mpick" data-id="${m.id}">${pick.includes(m.id)?'On the list':'Add to shopping'}</button>
+   <details><summary>Ingredients and steps</summary><p class="sub" style="margin:6px 0 2px">Ingredients</p><textarea data-f="ming" data-id="${m.id}" style="min-height:90px">${esc(m.ing.join('\n'))}</textarea>
+   <p class="sub" style="margin:10px 0 2px">Steps</p><textarea data-f="msteps" data-id="${m.id}">${esc(m.steps.join('\n'))}</textarea><button class="link" data-act="mdel" data-id="${m.id}">Remove</button></details></div></section>`).join('')}</div>`;
+  return `<div class="head"><h1>Meals</h1></div>
+  ${items.length?`<section class="card"><h3>Shopping</h3>${items.map(it=>`<div class="row"><button class="check${S.grocery.have[it]?' on':''}" data-act="have" data-x="${esc(it)}" aria-label="Got it">${S.grocery.have[it]?TICK:''}</button><span class="grow"${S.grocery.have[it]?' style="text-decoration:line-through;color:var(--soft)"':''}>${esc(it)}</span></div>`).join('')}<button class="link" data-act="gclear">Clear</button></section>`:''}
+  ${['Breakfast','Lunch','Dinner'].map(sec).join('')}`;}
 
 function vNorth(){const n=S.north;
-  return `<div class="head"><div><h1>North Star</h1><p class="sub">Where you’re going, and why today matters</p></div></div>
+  return `<div class="head"><h1>North Star</h1></div>
   <section class="field"><p class="sub">In a year, I am</p><textarea data-f="nvision" class="serif" style="font-size:24px;line-height:1.3;background:none;border:0;padding:0;min-height:150px">${esc(n.vision)}</textarea></section>
   <div class="grid2" style="margin-top:16px"><section class="card"><h3>What I value</h3><textarea data-f="nvalues" style="margin-top:8px">${esc(n.values)}</textarea></section>
   <section class="card"><h3>Being proud of myself means</h3><textarea data-f="nproud" style="margin-top:8px">${esc(n.proud)}</textarea></section></div>
-  <section class="card" style="margin-top:16px"><h3>This season’s focus</h3><p class="sub">One sentence for the next three months.</p><input type="text" data-f="nfocus" value="${esc(n.focus)}" placeholder="For example: rebuild my rhythm, gym three times a week, one video a month"></section>`;}
+  <section class="card" style="margin-top:16px"><h3>This season’s focus</h3><input type="text" data-f="nfocus" value="${esc(n.focus)}" style="margin-top:8px"></section>`;}
 
 function vSunday(){
   const mon=monday(new Date()),wk=key(mon),r=S.weeks[wk]||(S.weeks[wk]={well:'',neglect:'',learned:'',attention:'',next:['','','']});
   const logs=S.body.logs.filter(l=>parse(l.date)>=mon).length,ent=S.journal.filter(e=>parse(e.date)>=mon).length;
   const q=[['well','What went well'],['neglect','What I neglected'],['learned','What I learned'],['attention','What deserves more attention']];
-  return `<div class="head"><div><h1>Sunday page</h1><p class="sub">Week of ${fmt(wk)} · look back, then plan forward</p></div></div>
-  <section class="field"><div class="grid2">${S.promises.map(p=>{const c=weekCount(p.id,mon);return `<div><div style="display:flex;justify-content:space-between"><span>${esc(p.name)}</span><span class="tag">${c}/${p.target}</span></div><div class="prog" style="margin-top:6px;background:var(--paper)"><i style="width:${Math.min(100,c/p.target*100)}%"></i></div></div>`}).join('')}</div>
-  <p class="note" style="margin:16px 0 0">${logs} workout${logs===1?'':'s'} · ${ent} journal entr${ent===1?'y':'ies'} · ${S.briefs.filter(b=>b.done&&parse(b.done)>=mon).length} briefs delivered</p></section>
+  return `<div class="head"><div><h1>Sunday page</h1><p class="sub">Week of ${fmt(wk)}</p></div></div>
+  <section class="field"><div class="grid2">${S.promises.map(p=>{const c=weekCount(p.id,mon);return `<div><div style="display:flex;justify-content:space-between"><span>${esc(p.name)}</span><span class="tag">${c}/${p.target}</span></div><div class="prog" style="margin-top:6px"><i style="width:${Math.min(100,c/p.target*100)}%;background:${p.color}"></i></div></div>`}).join('')}</div>
+  <p class="tag" style="margin:16px 0 0">${logs} workout${logs===1?'':'s'} · ${ent} journal entr${ent===1?'y':'ies'} · ${S.briefs.filter(b=>b.done&&parse(b.done)>=mon).length} briefs delivered</p></section>
   <div class="grid2" style="margin-top:16px">${q.map(([f,l])=>`<section class="card"><h3>${l}</h3><textarea data-f="wk" data-k="${f}" style="margin-top:8px">${esc(r[f])}</textarea></section>`).join('')}</div>
   <section class="card" style="margin-top:16px"><h3>Next week, I’ll prioritise</h3>${r.next.map((x,i)=>`<input class="line-in" type="text" data-f="wknext" data-i="${i}" value="${esc(x)}" placeholder="${i+1}.">`).join('')}</section>`;}
 
-function vData(){return `<div class="head"><div><h1>Backup</h1><p class="sub">Everything lives on this phone. Keep a copy somewhere safe.</p></div></div>
-  <section class="card"><h3>Save a copy</h3><p class="sub">Downloads one file with your whole notebook.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn p" data-act="export">Download backup</button><button class="btn" data-act="copy">Copy as text</button></div></section>
-  <section class="card" style="margin-top:16px"><h3>Restore</h3><p class="sub">Choose a backup file. This replaces what’s on this phone.</p><input type="file" id="imp" accept="application/json,.json" style="margin-top:10px"></section>
-  <p class="note" style="margin-top:14px">Saved ${Object.keys(S.days).length} days, ${S.journal.length} journal entries and ${S.body.logs.length} workouts.</p>`;}
+function vData(){return `<div class="head"><h1>Backup</h1></div>
+  <section class="card"><h3>Save a copy</h3><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn p" data-act="export">Download backup</button><button class="btn" data-act="copy">Copy as text</button></div></section>
+  <section class="card" style="margin-top:16px"><h3>Restore</h3><p class="sub">Replaces what’s on this phone.</p><input type="file" id="imp" accept="application/json,.json" style="margin-top:10px"></section>
+  <p class="tag" style="margin-top:14px">${Object.keys(S.days).length} days · ${S.journal.length} entries · ${S.body.logs.length} workouts saved on this phone</p>`;}
 function vMore(){return `<h1 style="margin-bottom:10px">More</h1><div class="more">${VIEWS.slice(5).map(([v,n])=>`<a href="#${v}">${ic(v)}${n}</a>`).join('')}</div>`}
 
-const R={today:vToday,promises:vPromises,journal:vJournal,briefs:vBriefs,body:vBody,meals:vMeals,north:vNorth,sunday:vSunday,data:vData,more:vMore};
+const R={today:vToday,calendar:vCalendar,journal:vJournal,briefs:vBriefs,body:vBody,meals:vMeals,north:vNorth,sunday:vSunday,data:vData,more:vMore};
 function render(){
   const a=document.activeElement,fid=a&&a.id,sel=a&&a.selectionStart;
   navs();$('#main').innerHTML=R[view]();
   if(fid){const n=document.getElementById(fid);if(n){n.focus();try{n.setSelectionRange(sel,sel)}catch(e){}}}}
-const route=()=>{const h=location.hash.slice(1);view=R[h]?h:'today';render();window.scrollTo(0,0)};
+const route=()=>{const h=location.hash.slice(1);view=R[h]?h:(h==='promises'?'calendar':'today');render();window.scrollTo(0,0)};
 addEventListener('hashchange',route);
 
-/* ---------- actions ---------- */
 const brief=id=>S.briefs.find(b=>b.id===id),meal=id=>S.meals.find(m=>m.id===id),prom=id=>S.promises.find(p=>p.id===id);
-const markAuto=(kind,on)=>{S.promises.filter(p=>p.auto===kind).forEach(p=>{const d=day(today());if(on){d.done[p.id]=true;delete d.rest[p.id]}})};
+const markAuto=kind=>{S.promises.filter(p=>p.auto===kind).forEach(p=>{const d=day(today());d.done[p.id]=true;delete d.rest[p.id]})};
 const A={
- tog(t){const d=day(today()),id=t.dataset.id;if(d.rest[id]){delete d.rest[id]}else if(d.done[id]){delete d.done[id];d.rest[id]=true;toast('Rest day planned. Still a promise kept.')}else d.done[id]=true},
+ tog(t){const d=day(t.dataset.k||today()),id=t.dataset.id;if(d.rest[id]){delete d.rest[id]}else if(d.done[id]){delete d.done[id];d.rest[id]=true}else d.done[id]=true},
  mood(t){const d=day(today());d.mood=d.mood===t.dataset.m?'':t.dataset.m},
- addplan(){day(today()).plan.push({t:'',x:''})},
- delplan(t){day(today()).plan.splice(+t.dataset.i,1)},
- addprom(){S.promises.push({id:uid(),name:'New promise',target:3})},
+ calToday(){calSel=today();calM=null;return 'link'},
+ calsel(t){calSel=t.dataset.k},
+ calprev(){calM=new Date(calM.getFullYear(),calM.getMonth()-1,1)},
+ calnext(){calM=new Date(calM.getFullYear(),calM.getMonth()+1,1)},
+ evadd(){const x=$('#nx').value.trim(),tm=$('#nt').value;if(!x){$('#nx').focus();return 'keep'}(S.events[calSel]=S.events[calSel]||[]).push({id:uid(),t:tm,x})},
+ evdel(t){S.events[t.dataset.k]=(S.events[t.dataset.k]||[]).filter(e=>e.id!==t.dataset.id)},
+ pcolor(t){const p=prom(t.dataset.id);p.color=COLORS[(COLORS.indexOf(p.color)+1)%COLORS.length]},
+ addprom(){S.promises.push({id:uid(),name:'New promise',target:3,color:COLORS[S.promises.length%COLORS.length]})},
  delprom(t){if(t.dataset.c){S.promises=S.promises.filter(p=>p.id!==t.dataset.id)}else{t.dataset.c=1;t.textContent='Sure?';return 'keep'}},
  prompt(){prompt=(prompt+1)%PROMPTS.length;draft.p=PROMPTS[prompt]},
- jmood(t){draft.mood=draft.mood===t.dataset.m?'':t.dataset.m},
- jsave(){if(!draft.text.trim()){toast('Write a line first');return 'keep'}S.journal.push({id:uid(),date:today(),ts:Date.now(),text:draft.text.trim(),mood:draft.mood,g:draft.g.slice(),p:draft.p});draft={text:'',mood:'',g:['','',''],p:''};markAuto('journal',true);toast('Saved to your journal')},
- jopen(t){jopen=t.dataset.id},jclose(){jopen=null},
- jdel(t){const e=S.journal.find(x=>x.id===t.dataset.id);if(!e)return;if(e._del){S.journal=S.journal.filter(x=>x!==e);jopen=null}else{e._del=1;setTimeout(()=>{delete e._del},4000)}},
+ jsave(){if(!draft.text.trim()){toast('Write a line first');return 'keep'}S.journal.push({id:uid(),date:today(),ts:Date.now(),text:draft.text.trim(),mood:day(today()).mood,g:draft.g.slice(),p:draft.p});draft={text:'',g:['','',''],p:''};markAuto('journal');toast('Saved')},
+ jopen(t){jopen=t.dataset.id;jdelArm=null},jclose(){jopen=null},
+ jdel(t){if(jdelArm===t.dataset.id){S.journal=S.journal.filter(x=>x.id!==t.dataset.id);jopen=null;jdelArm=null}else jdelArm=t.dataset.id},
  badd(){S.briefs.unshift({id:uid(),title:'New brief',area:'',goal:'',due:'',steps:[],done:null})},
  bdel(t){if(t.dataset.c){S.briefs=S.briefs.filter(b=>b.id!==t.dataset.id)}else{t.dataset.c=1;t.textContent='Sure?';return 'keep'}},
  bstep(t){const s=brief(t.dataset.id).steps[+t.dataset.i];s.d=!s.d},
  bsdel(t){brief(t.dataset.id).steps.splice(+t.dataset.i,1)},
  bsadd(t){const i=document.getElementById('ns-'+t.dataset.id),v=i&&i.value.trim();if(!v)return 'keep';brief(t.dataset.id).steps.push({x:v,d:false})},
- bdeliver(t){brief(t.dataset.id).done=today();toast('Delivered. That’s a promise kept.')},
+ bdeliver(t){brief(t.dataset.id).done=today();toast('Delivered')},
  bundo(t){brief(t.dataset.id).done=null},
  gday(t){const i=+t.dataset.i,a=S.body.days;S.body.days=a.includes(i)?a.filter(x=>x!==i):[...a,i].sort()},
  btab(t){btab=t.dataset.t},
- pickw(t){S.body.next=t.dataset.w;cur=null},
+ pickw(t){S.body.next=t.dataset.w},
  flip(t){flip[t.dataset.id]=!flip[t.dataset.id]},
- wsave(){const lg=logToday(),w=cur.w;const any=Object.values(cur.ex).some(e=>e.reps.some(r=>r!==''));if(!any){toast('Log at least one set');return 'keep'}
-   if(lg){lg.ex=JSON.parse(JSON.stringify(cur.ex));toast('Session updated')}
-   else{S.body.logs.push({id:uid(),date:today(),w,ex:JSON.parse(JSON.stringify(cur.ex))});S.body.next={A:'B',B:'C',C:'A'}[w];markAuto('gym',true);toast('Workout done. Proud of you.')}},
- madd(){S.meals.push({id:uid(),name:'New meal',when:'',ing:[],steps:[]})},
+ wstart(){S.body.active=newSession(S.body.next);window.scrollTo(0,0)},
+ wdone(){const a=S.body.active,e=a.ex[a.i];e.r=e.r.map(r=>r===''?String(e.reps):r);e.done=true;a.re=0;
+   const nx=a.ex.findIndex((x,i)=>!x.done&&i>a.i),first=a.ex.findIndex(x=>!x.done);a.i=nx>=0?nx:first>=0?first:a.i;window.scrollTo({top:0,behavior:'smooth'})},
+ wskip(){const a=S.body.active,e=a.ex[a.i];e.r=e.r.map(()=>'');e.done=true;const nx=a.ex.findIndex((x,i)=>!x.done&&i>a.i),first=a.ex.findIndex(x=>!x.done);a.i=nx>=0?nx:first>=0?first:a.i},
+ wgo(t){S.body.active.i=+t.dataset.i;S.body.active.re=1},
+ wquit(){if(wquitArm){S.body.active=null;wquitArm=false}else{wquitArm=true;setTimeout(()=>{wquitArm=false},4000)}},
+ wfinish(){const a=S.body.active,ex={};a.ex.forEach(e=>{if(e.r.some(r=>r!==''))ex[e.id]={kg:hasKg(e.id)?e.kg:'',reps:e.r.map(String)}});
+   if(Object.keys(ex).length){S.body.logs.push({id:uid(),date:today(),w:a.w,ex});S.body.next={A:'B',B:'C',C:'A'}[a.w];markAuto('gym');toast('Workout done. Proud of you.')}
+   S.body.active=null},
+ madd(t){S.meals.push({id:uid(),name:'New meal',when:t.dataset.w,ing:[],steps:[]})},
  mdel(t){S.meals=S.meals.filter(m=>m.id!==t.dataset.id);S.grocery.pick=S.grocery.pick.filter(x=>x!==t.dataset.id)},
  mpick(t){const p=S.grocery.pick,id=t.dataset.id;S.grocery.pick=p.includes(id)?p.filter(x=>x!==id):[...p,id]},
  have(t){const x=t.dataset.x;S.grocery.have[x]=!S.grocery.have[x]},
  gclear(){S.grocery={pick:[],have:{}}},
  export(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='life-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded');return 'keep'},
- async copy(){try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Copied')}catch(e){toast('Couldn’t copy here')}return 'keep'}};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const r=A[t.dataset.act](t);if(r&&r.then)return;if(r==='keep')return;save();render()});
-document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.enter){e.preventDefault();A[t.dataset.enter](t);save();render()}});
+ async copy(){try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Copied')}catch(e){toast('Couldn’t copy here')}}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const r=A[t.dataset.act](t);if(r&&r.then)return;if(r==='keep')return;save();if(r==='link')return;render()});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.enter){e.preventDefault();if(A[t.dataset.enter](t)!=='keep'){save();render()}}});
+const ev=(k,id)=>(S.events[k]||[]).find(e=>e.id===id);
 const F={
- top:(t,v)=>{day(today()).top[+t.dataset.i]=v},plant:(t,v)=>{day(today()).plan[+t.dataset.i].t=v},planx:(t,v)=>{day(today()).plan[+t.dataset.i].x=v},
  well:(t,v)=>{day(today()).well=v},proud:(t,v)=>{day(today()).proud=v},
- pname:(t,v)=>{prom(t.dataset.id).name=v},ptarget:(t,v)=>{prom(t.dataset.id).target=+v;return 1},
+ evt:(t,v)=>{ev(t.dataset.k,t.dataset.id).t=v},evx:(t,v)=>{ev(t.dataset.k,t.dataset.id).x=v},
+ pname:(t,v)=>{prom(t.dataset.id).name=v},ptarget:(t,v)=>{prom(t.dataset.id).target=+v},
  jtext:(t,v)=>{draft.text=v},jg:(t,v)=>{draft.g[+t.dataset.i]=v},jq:(t,v)=>{jq=v;return 1},jedit:(t,v)=>{S.journal.find(x=>x.id===t.dataset.id).text=v},
- btitle:(t,v)=>{brief(t.dataset.id).title=v},bgoal:(t,v)=>{brief(t.dataset.id).goal=v},bdue:(t,v)=>{brief(t.dataset.id).due=v;return 1},
- kg:(t,v)=>{cur.ex[t.dataset.id].kg=v},rep:(t,v)=>{cur.ex[t.dataset.id].reps[+t.dataset.i]=v},
- psets:(t,v)=>{const e=S.body.plan[t.dataset.w].ex.find(x=>x[0]===t.dataset.id);e[1]=Math.max(1,Math.min(8,+v||1));cur=null},
- preps:(t,v)=>{const e=S.body.plan[t.dataset.w].ex.find(x=>x[0]===t.dataset.id);e[2]=Math.max(1,+v||1);cur=null},
+ btitle:(t,v)=>{brief(t.dataset.id).title=v},bgoal:(t,v)=>{brief(t.dataset.id).goal=v},bdue:(t,v)=>{brief(t.dataset.id).due=v},
+ akg:(t,v)=>{const a=S.body.active;a.ex[a.i].kg=v},arep:(t,v)=>{const a=S.body.active;a.ex[a.i].r[+t.dataset.i]=v},
+ psets:(t,v)=>{const e=S.body.plan[t.dataset.w].ex.find(x=>x[0]===t.dataset.id);e[1]=Math.max(1,Math.min(8,+v||1))},
+ preps:(t,v)=>{const e=S.body.plan[t.dataset.w].ex.find(x=>x[0]===t.dataset.id);e[2]=Math.max(1,+v||1)},
  wname:(t,v)=>{S.body.plan[t.dataset.w].name=v},
  mname:(t,v)=>{meal(t.dataset.id).name=v},ming:(t,v)=>{meal(t.dataset.id).ing=v.split('\n').map(s=>s.trim()).filter(Boolean)},msteps:(t,v)=>{meal(t.dataset.id).steps=v.split('\n').map(s=>s.trim()).filter(Boolean)},
  nvision:(t,v)=>{S.north.vision=v},nvalues:(t,v)=>{S.north.values=v},nproud:(t,v)=>{S.north.proud=v},nfocus:(t,v)=>{S.north.focus=v},
  wk:(t,v)=>{S.weeks[key(monday(new Date()))][t.dataset.k]=v},wknext:(t,v)=>{S.weeks[key(monday(new Date()))].next[+t.dataset.i]=v}};
-const onField=e=>{const t=e.target,f=t.dataset&&t.dataset.f;if(!f||!F[f])return;const rr=F[f](t,t.value);save();if(rr&&(e.type==='change'||f==='jq'))render()};
-document.addEventListener('input',onField);
-document.addEventListener('change',e=>{if(e.target.id==='imp'){const file=e.target.files[0];if(!file)return;file.text().then(txt=>{const d=JSON.parse(txt);if(!d||d.v!==1||!d.promises)throw 0;S=d;save();render();toast('Notebook restored')}).catch(()=>toast('That file isn’t a Life backup'));return}
-  const f=e.target.dataset&&e.target.dataset.f;if(f==='ptarget'||f==='bdue'||f==='psets'||f==='preps')render()});
+document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.f;if(!f||!F[f])return;const rr=F[f](t,t.value);save();if(rr&&f==='jq')render()});
+document.addEventListener('change',e=>{if(e.target.id==='imp'){const file=e.target.files[0];if(!file)return;file.text().then(txt=>{const d=JSON.parse(txt);if(!d||d.v!==1||!d.promises)throw 0;S=d;save();setTimeout(()=>location.reload(),400)}).catch(()=>toast('That file isn’t a Life backup'));return}
+  const f=e.target.dataset&&e.target.dataset.f;if(['ptarget','bdue','psets','preps','evt'].includes(f))render()});
 
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
